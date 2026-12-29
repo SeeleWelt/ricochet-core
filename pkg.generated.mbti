@@ -1,0 +1,103 @@
+// Generated file, DON'T EDIT IT
+package "seele/ricochet-core"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn aimed_shot(Vec2, Vec2, Double, Double) -> Bullet
+
+pub fn angle_delta(Double, Double) -> Double
+
+pub fn bounce_in_arena(Bullet, Vec2, Double, Double, Double) -> (Bullet, Bool)
+
+pub fn circles_hit(Vec2, Double, Vec2, Double) -> Bool
+
+pub fn clamp(Double, Double, Double) -> Double
+
+pub fn elastic_pair(Vec2, Vec2, Double, Vec2, Vec2, Double, Double) -> (Vec2, Vec2)
+
+pub fn emit_ring(RingStage, Vec2, Double, Rng) -> Array[Bullet]
+
+pub fn fan_pattern(Vec2, Double, Int32, Double, Double, Double) -> Array[Bullet]
+
+pub fn lerp(Double, Double, Double) -> Double
+
+pub fn reflect(Vec2, Vec2, Double) -> Vec2
+
+pub fn ring_difficulty(Double) -> RingStage
+
+pub fn ring_pattern(Vec2, Int32, Double, Double, Double, Double, Double) -> Array[Bullet]
+
+pub fn ring_stage(Int32) -> RingStage
+
+pub fn ring_stages() -> Array[RingStage]
+
+pub fn spiral_pattern(Vec2, Int32, Int32, Double, Double, Double, Double) -> Array[Bullet]
+
+pub fn step_bullets(Array[Bullet], Double, Vec2, Double, Boundary, Double) -> Array[Bullet]
+
+pub fn swept_hit(Vec2, Vec2, Vec2, Double) -> Bool
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Boundary {
+  Open
+  Bounce
+}
+
+#derive(Eq, @debug.Debug)
+pub struct Bullet {
+  pos : Vec2
+  vel : Vec2
+  radius : Double
+  age : Double
+  life : Double
+  bounces : Int32
+}
+pub fn Bullet::new(Vec2, Vec2, Double) -> Self
+pub fn Bullet::with_life(Self, Double) -> Self
+
+#derive(Eq, @debug.Debug)
+pub struct RingStage {
+  name : String
+  speed : Double
+  size : Double
+  beads : Int32
+  gap : Double
+}
+
+pub struct Rng {
+  mut state : UInt32
+}
+pub fn Rng::new(UInt32) -> Self
+pub fn Rng::next_double(Self) -> Double
+pub fn Rng::next_int(Self, Int32) -> Int32
+pub fn Rng::range(Self, Double, Double) -> Double
+pub fn[T] Rng::shuffle(Self, Array[T]) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub struct Vec2 {
+  x : Double
+  y : Double
+}
+pub fn Vec2::add(Self, Self) -> Self
+pub fn Vec2::angle(Self) -> Double
+pub fn Vec2::distance(Self, Self) -> Double
+pub fn Vec2::dot(Self, Self) -> Double
+pub fn Vec2::from_angle(Double, Double) -> Self
+pub fn Vec2::length(Self) -> Double
+pub fn Vec2::length_sq(Self) -> Double
+pub fn Vec2::new(Double, Double) -> Self
+pub fn Vec2::normalized(Self) -> Self
+pub fn Vec2::rotate(Self, Double) -> Self
+pub fn Vec2::scale(Self, Double) -> Self
+pub fn Vec2::sub(Self, Self) -> Self
+pub fn Vec2::zero() -> Self
+
+// Type aliases
+
+// Traits
