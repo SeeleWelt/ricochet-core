@@ -1,0 +1,5 @@
+import {
+  "seele/ricochet-core" @lib,
+}
+
+pkgtype(kind: "executable")
